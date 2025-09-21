@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Cubo Romántico Interactivo</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap');
+
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family:'Arial', sans-serif; scroll-behavior:smooth; overflow-x:hidden; }
+
+    section {
+      min-height:100vh;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      padding:40px;
+      transition: all 0.5s ease;
+      position:relative;
+    }
+
+    /* Fondos elegantes */
+    .seccion1 { background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d); color:#fff; }
+    .seccionBotones { background:black; overflow:hidden; }
+    .seccion3 { background: linear-gradient(135deg, #fbc2eb, #a6c1ee); }
+    .seccion4 { background: linear-gradient(135deg, #89f7fe, #66a6ff); }
+    .seccion5 { background: linear-gradient(135deg, #d4fc79, #96e6a1); }
+    .seccionOculta { background: #fff176; display:none; flex-direction:column; }
+
+    h1{ font-size:3em; margin-bottom:20px; }
+    h2{ font-size:1.8em; margin-bottom:15px; }
+    p{ font-size:1.2em; max-width:800px; margin-bottom:20px; }
+
+    /* Cubo 3D */
+    .scene { width:300px; height:300px; perspective:1200px; margin-top:60px; }
+    .cube { width:100%; height:100%; position:relative; transform-style:preserve-3d; animation: spin 20s infinite linear; }
+    .cube div {
+      position:absolute;
+      width:300px; height:300px;
+      border: 4px solid;
+      border-image-slice: 1;
+      border-image-source: linear-gradient(45deg, red, orange, yellow, green, blue, indigo, violet);
+      animation: borderColorShift 5s linear infinite;
+      box-shadow: inset 0 0 15px rgba(0,0,0,0.2), 0 10px 25px rgba(0,0,0,0.3);
+      backface-visibility: hidden; /* 👈 Esto permite ver las imágenes en cada cara */
+      background-size: cover;       /* 👈 Ajusta la imagen para cubrir toda la cara */
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+    @keyframes borderColorShift {
+      0%   { border-image-source: linear-gradient(45deg, red, orange, yellow, green, blue, indigo, violet); }
+      50%  { border-image-source: linear-gradient(45deg, violet, blue, green, yellow, orange, red); }
+      100% { border-image-source: linear-gradient(45deg, red, orange, yellow, green, blue, indigo, violet); }
+    }
+    .cube div:hover { box-shadow: inset 0 0 25px rgba(255,255,255,0.5), 0 15px 30px rgba(0,0,0,0.5); }
+
+    /* 👉 IMÁGENES DEL CUBO */
+    .front  { transform: rotateY(0deg) translateZ(150px);  background-image: url('images/IMG-20231105-WA0001.jpg'); }
+    .back   { transform: rotateY(180deg) translateZ(150px); background-image: url('images/IMG_20250622_180522.jpg'); }
+    .right  { transform: rotateY(90deg) translateZ(150px);  background-image: url('images/IMG_20250310_010223.jpg'); }
+    .left   { transform: rotateY(-90deg) translateZ(150px); background-image: url('images/IMG_20240331_173015_924.jpg'); }
+    .top    { transform: rotateX(90deg) translateZ(150px);  background-image: url('images/IMG_20240331_180441_442.jpg'); }
+    .bottom { transform: rotateX(-90deg) translateZ(150px); background-image: url('images/IMG-20200105-WA0062.jpg'); }
+
+    @keyframes spin { from { transform: rotateX(0) rotateY(0); } to { transform: rotateX(360deg) rotateY(360deg); } }
+
+    /* Botones */
+    .btn-interactivo { padding:15px 25px; font-size:1.1em; margin:10px; border:none; border-radius:12px; cursor:pointer; background:#fff; transition: transform 0.3s, background 0.3s, color 0.3s; z-index:10; position:relative; }
+    .btn-interactivo:hover { transform:scale(1.1); background:#ff5e62; color:#fff; }
+    .botonera { display:flex; flex-wrap:wrap; justify-content:center; margin-top:20px; z-index:10; position:relative; }
+
+    .carta{ background:#fff; padding:20px; border-radius:15px; max-width:700px; box-shadow:0 0 15px rgba(0,0,0,0.3);}
+    .contador{ font-size:2em; font-weight:bold; margin-top:15px;}
+    .volver-arriba{ margin-top:20px; background:#ff5e62; color:#fff; }
+
+    /* 👉 IMAGEN ESPECIAL (GIRASOL) */
+    .girasol {
+      width:200px; height:200px;
+      background: url('images/girasol.jpg') no-repeat center/contain;
+      border: 4px solid;
+      border-image-slice: 1;
+      border-image-source: linear-gradient(45deg, yellow, orange, gold, yellow);
+      animation: girarGirasol 20s infinite linear, borderColorShift 5s linear infinite;
+      margin-bottom:20px;
+      border-radius:15px;
+    }
+    @keyframes girarGirasol { from { transform: rotateY(0deg) rotateX(0deg); } to { transform: rotateY(360deg) rotateX(360deg); } }
+
+    /* Texto animado en caída */
+    .falling-text {
+      position:absolute;
+      font-size:2.5em;
+      font-family: 'Dancing Script', cursive;
+      font-weight:bold;
+      top:-50px;
+      white-space:nowrap;
+      animation: fall linear forwards;
+      text-shadow: 2px 2px 5px rgba(0,0,0,0.5);
+    }
+    @keyframes fall { to { transform: translateY(100vh); } }
+  </style>
+</head>
+<body>
+
+  <!-- ******** SECCIÓN CUBO ******** -->
+  <section class="seccion1">
+    <h1>❤️ I Love You ❤️</h1>
+    <h2>Un universo de momentos contigo</h2>
+    <div class="scene">
+      <div class="cube" id="cube">
+        <div class="front"></div>
+        <div class="back"></div>
+        <div class="right"></div>
+        <div class="left"></div>
+        <div class="top"></div>
+        <div class="bottom"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ******** SECCIÓN BOTONES ******** -->
+  <section class="seccionBotones">
+    <div class="botonera">
+      <button class="btn-interactivo" id="btnSecreta">🌻 Sección Especial</button>
+
+      <!-- Música 1 y 2 -->
+      <button class="btn-interactivo" onclick="document.getElementById('musica1').play()">🎵 Música 1</button>
+      <button class="btn-interactivo" onclick="document.getElementById('musica1').pause()">⏸️ Pausa 1</button>
+      <button class="btn-interactivo" onclick="document.getElementById('musica2').play()">🎵 Música 2</button>
+      <button class="btn-interactivo" onclick="document.getElementById('musica2').pause()">⏸️ Pausa 2</button>
+
+      <button class="btn-interactivo" onclick="document.getElementById('carta').scrollIntoView({behavior:'smooth'})">💌 Carta</button>
+      <button class="btn-interactivo" onclick="document.getElementById('sorpresa').scrollIntoView({behavior:'smooth'})">✨ Sorpresa</button>
+    </div>
+
+    <!-- Archivos de música -->
+    <audio id="musica1" src="audio/Sobrenatural, Los Gigantes Del Vallenato - Audio.mp3"></audio>
+    <audio id="musica2" src="audio/Una Como Tú, Binomio De Oro De América, Video Letra - Sentir Vallenato.mp3"></audio>
+  </section>
+
+  <!-- ******** SECCIÓN CARTA ******** -->
+  <section id="carta" class="seccion3">
+    <h2>Mi carta para ti</h2>
+    <div class="carta">
+      <p>🌹 Amor mío,</p>
+      <p>Desde que llegaste a mi vida, todo cambió. Cada día contigo es un regalo que atesoro con todo mi corazón. Tu sonrisa ilumina mis días, y tu abrazo me da la paz que siempre he buscado. No hay palabras suficientes para describir lo mucho que te amo.
+
+Gracias por ser mi compañera, mi fuerza, mi confidente y la madre maravillosa de nuestro hijo. Cada momento juntos es una bendición, y sueño con seguir construyendo recuerdos hermosos a tu lado. Te prometo cuidarte, respetarte y amarte siempre, en los días felices y en los momentos difíciles ...</p>
+      <p>Con todo mi amor,<br><b>Jorge</b> ✨</p>
+    </div>
+  </section>
+
+  <!-- ******** SECCIÓN CONTADOR ******** -->
+  <section class="seccion4">
+    <h2>Nuestro tiempo juntos</h2>
+    <p> Desde que nos encontramos el 14 de noviembre de 2019, cada día ha sido un regalo lleno de amor, risas y aprendizajes juntos. Hemos crecido como pareja, como familia, y cada desafío nos ha hecho más fuertes. Gracias por cada momento, por cada sonrisa y por ser mi apoyo incondicional....</p>
+    <div class="contador" id="contador"></div>
+  </section>
+
+  <!-- ******** SECCIÓN SORPRESA ******** -->
+  <section id="sorpresa" class="seccion5">
+    <h2>✨ Sorpresa ✨</h2>
+    <p> Eres el amor de mi vida y la madre de nuestro hijo. Cada día a tu lado y cada momento con nuestro pequeño me recuerdan lo afortunado que soy. Gracias por tu amor incondicional y por compartir esta aventura de vida conmigo. ❤️ Cada instante juntos es único y valioso, y cada sonrisa tuya es un regalo que atesoro....</p>
+    <button class="btn-interactivo" onclick="document.getElementById('fotoSorpresa').style.display='block'">📸 Ver foto</button>
+    <!-- 👉 IMAGEN SORPRESA -->
+    <img id="fotoSorpresa" src="images/IMG_20220412_221417.jpg" style="display:none; max-width:400px; margin-top:20px; border-radius:15px; box-shadow:0 0 15px rgba(0,0,0,0.3);">
+    <button class="volver-arriba" onclick="window.scrollTo({top:0, behavior:'smooth'})">⬆️ Volver arriba</button>
+  </section>
+
+  <!-- ******** SECCIÓN ESPECIAL ******** -->
+  <section id="seccionOculta" class="seccionOculta">
+    <div class="girasol"></div>
+    <p>Hoy 21 de septiembre quiero recordarte que, aunque estas flores no sean reales, cada pétalo digital está lleno de mi amor y cariño hacia ti. 🌻 Este pequeño detalle es para ti, con todo mi corazón, para que siempre recuerdes lo mucho que te amo y valoro nuestra historia juntos...</p>
+    <button class="volver-arriba" onclick="document.getElementById('seccionOculta').style.display='none'; window.scrollTo({top:0, behavior:'smooth'})">⬆️ Volver arriba</button>
+  </section>
+
+  <script>
+    // Rotación manual cubo
+    const cube = document.getElementById('cube');
+    let isDragging = false, startX, startY, rotX = 0, rotY = 0;
+    cube.parentElement.addEventListener('mousedown', e => { isDragging=true; startX=e.clientX; startY=e.clientY; cube.style.animation='none'; });
+    window.addEventListener('mouseup', () => { isDragging=false; });
+    window.addEventListener('mousemove', e => {
+      if(isDragging){
+        rotY += (e.clientX - startX)*0.3;
+        rotX -= (e.clientY - startY)*0.3;
+        cube.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg)`;
+        startX = e.clientX; startY = e.clientY;
+      }
+    });
+
+    // Contador días juntos
+    const fechaInicio = new Date("2019-11-14"); 
+    function actualizarContador(){
+      const hoy = new Date();
+      const diff = hoy - fechaInicio;
+      const dias = Math.floor(diff / (1000*60*60*24));
+      document.getElementById("contador").innerText = dias + " días juntos 💖";
+    }
+    actualizarContador();
+
+    // Botón sección especial
+    const btnSecreta = document.getElementById('btnSecreta');
+    const seccionOculta = document.getElementById('seccionOculta');
+    btnSecreta.addEventListener('click', () => {
+      seccionOculta.style.display = 'flex';
+      seccionOculta.scrollIntoView({behavior:'smooth'});
+    });
+
+    // Texto que cae en la sección de botones
+    const mensajes = ["Te amo", "My love", "Eres preciosa", "Amor de mi vida"];
+    const colores = ["#FF0000", "#FF69B4", "#FFD700", "#00FFFF", "#FF4500", "#FF1493"];
+    const seccionBotones = document.querySelector(".seccionBotones");
+
+    function crearTextoCaida() {
+      const texto = document.createElement("div");
+      texto.className = "falling-text";
+      texto.innerText = mensajes[Math.floor(Math.random() * mensajes.length)];
+      texto.style.left = Math.random() * (window.innerWidth - 150) + "px";
+      texto.style.color = colores[Math.floor(Math.random() * colores.length)];
+      texto.style.animationDuration = 4 + Math.random() * 3 + "s";
+      seccionBotones.appendChild(texto);
+      setTimeout(() => texto.remove(), 7000);
+    }
+    setInterval(crearTextoCaida, 600);
+  </script>
+</body>
+</html>
